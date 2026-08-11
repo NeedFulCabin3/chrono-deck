@@ -1,0 +1,19 @@
+name: Code Health Check
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  validate-markup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: HTML Validator
+        uses: CybozuLab/html5validator-action@v2
+        with:
+          root: '.'
