@@ -13,7 +13,11 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v4
 
-      - name: HTML Validator
-        uses: CybozuLab/html5validator-action@v2
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
         with:
-          root: '.'
+          node-version: '20'
+
+      - name: Validate HTML Markup
+        run: |
+          npx htmlhint "**.html"
